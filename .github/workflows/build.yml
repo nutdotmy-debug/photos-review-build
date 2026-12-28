@@ -1,0 +1,19 @@
+name: Build Photos Review
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and package the iPhone app
+        run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhotosReview-unsigned
+          path: PhotosReview.ipa
+          if-no-files-found: error
